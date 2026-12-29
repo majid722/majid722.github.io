@@ -8,33 +8,18 @@ const SITUS = {
 // "url" diisi link file dari GitHub Releases. Kalau kosong, tombol tertulis "Segera hadir".
 const APLIKASI = [
   {
-    nama: "Contoh Catatan",
-    deskripsi: "Ini data contoh. Ganti dengan penjelasan singkat aplikasimu.",
-    kategori: "Produktivitas",
-    versi: "1.0.0",
+    nama: "Tinta Kelingking",
+    deskripsi: "Hidup sebagai politikus, dari lahir sampai istana. Beracara di MK, kampanye di peta Indonesia, dan atur negeri. Tanpa iklan dan bisa dimainkan tanpa internet.",
+    kategori: "Game",
+    versi: "3.4.0",
     tanggal: "2026-12-29",
-    ikon: "", // opsional, misalnya "ikon/catatan.png"
+    ikon: "ikon-tinta-kelingking.png",
     file: [
-      { platform: "Android", ukuran: "", url: "" },
-      { platform: "Windows", ukuran: "", url: "" },
+      {
+        platform: "Android",
+        ukuran: "67 MB",
+        url: "https://github.com/majid722/majid722.github.io/releases/download/tinta-kelingking-3.4.0/tinta-kelingking-3.4.0.apk",
+      },
     ],
-  },
-  {
-    nama: "Contoh Pemutar Musik",
-    deskripsi: "Ini data contoh. Satu aplikasi boleh punya satu atau beberapa file.",
-    kategori: "Hiburan",
-    versi: "1.0.0",
-    tanggal: "2026-12-29",
-    ikon: "",
-    file: [{ platform: "Mac", ukuran: "", url: "" }],
-  },
-  {
-    nama: "Contoh Pengubah Gambar",
-    deskripsi: "Ini data contoh. Hapus blok ini kalau sudah tidak diperlukan.",
-    kategori: "Alat",
-    versi: "1.0.0",
-    tanggal: "2026-12-29",
-    ikon: "",
-    file: [{ platform: "Windows", ukuran: "", url: "" }],
   },
 ];
