@@ -7,6 +7,8 @@ const SITUS = {
     "Rak Aplikasi adalah tempat mengunduh game dan aplikasi Android buatan pengembang mandiri dari Indonesia. Semuanya gratis dan bisa diunduh tanpa membuat akun.",
     "Setiap aplikasi punya halaman detail berisi fitur, ukuran file, versi Android yang dibutuhkan, dan hal yang perlu kamu tahu sebelum memasangnya. Versi baru akan ditambahkan di sini.",
   ],
+  // Link tombol "Dukung pengembang". Hapus baris ini kalau tidak dipakai.
+  dukung: "https://trakteer.id/kholistech11",
 };
 
 // Satu blok { ... } = satu aplikasi. Salin blok untuk menambah aplikasi baru.
