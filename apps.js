@@ -1,44 +1,80 @@
 // ====== UBAH ISI WEBSITE DI SINI ======
 const SITUS = {
   nama: "Rak Aplikasi",
-  deskripsi: "Pilih aplikasi, lalu unduh. Gratis dan tanpa daftar.",
+  deskripsi: "Game dan aplikasi Android buatan sendiri. Pilih, unduh, langsung pakai.",
+  // Deskripsi website. Satu baris dalam tanda kutip = satu paragraf.
+  tentang: [
+    "Rak Aplikasi adalah tempat mengunduh game dan aplikasi Android buatan pengembang mandiri dari Indonesia. Semuanya gratis dan bisa diunduh tanpa membuat akun.",
+    "Setiap aplikasi punya halaman detail berisi fitur, ukuran file, versi Android yang dibutuhkan, dan hal yang perlu kamu tahu sebelum memasangnya. Versi baru akan ditambahkan di sini.",
+  ],
 };
 
 // Satu blok { ... } = satu aplikasi. Salin blok untuk menambah aplikasi baru.
+// Aplikasi paling atas tampil besar di bagian pembuka.
+// "id" dipakai untuk link langsung, misalnya majid722.github.io/#status-saver
 // "url" diisi link file dari GitHub Releases. Kalau kosong, tombol tertulis "Segera hadir".
+// "layar" (screenshot), "fitur", "awas" (peringatan singkat), "catatan", dan "privasi" boleh dihapus kalau tidak ada.
 const APLIKASI = [
   {
+    id: "tinta-kelingking",
     nama: "Tinta Kelingking",
-    deskripsi: "Hidup sebagai politikus, dari lahir sampai istana. Beracara di MK, kampanye di peta Indonesia, dan atur negeri. Tanpa iklan dan bisa dimainkan tanpa internet.",
+    singkat: "Hidup sebagai politikus, dari lahir sampai istana.",
+    deskripsi: "Kamu lahir di salah satu provinsi Indonesia. Apa yang terjadi sesudahnya tergantung padamu. Semua tokoh, partai, dan kejadian di game ini rekaan.",
+    fitur: [
+      "Beracara di Mahkamah Konstitusi dan ubah aturan mainnya",
+      "Kampanye di peta Indonesia, lalu ikuti malam penghitungan suara",
+      "21 akhir cerita, dilanjutkan oleh anak dan cucumu",
+      "Tanpa iklan dan bisa dimainkan tanpa internet",
+    ],
     kategori: "Game",
     versi: "3.4.0",
     tanggal: "2026-12-29",
+    android: "7.0",
+    warna: "#4a1fa3",
     ikon: "ikon-tinta-kelingking.png",
-    file: [
-      {
-        platform: "Android",
-        ukuran: "67 MB",
-        url: "https://github.com/majid722/majid722.github.io/releases/download/tinta-kelingking-3.4.0/tinta-kelingking-3.4.0.apk",
-      },
-    ],
+    layar: "layar-tinta-kelingking.jpg",
+    file: [{ platform: "Android", ukuran: "67 MB", url: "https://github.com/majid722/majid722.github.io/releases/download/tinta-kelingking-3.4.0/tinta-kelingking-3.4.0.apk" }],
   },
   {
+    id: "status-saver",
     nama: "Status Saver",
-    deskripsi: "Lihat, simpan, dan bagikan foto atau video status WhatsApp yang sudah kamu buka. Semua proses berjalan di HP. Bukan aplikasi resmi WhatsApp.",
+    singkat: "Simpan foto dan video status WhatsApp ke galeri.",
+    deskripsi: "Buka statusnya di WhatsApp, lalu simpan dari sini. Semua proses berjalan di HP kamu.",
+    fitur: [
+      "Lihat, simpan, dan bagikan foto atau video status",
+      "Mendukung WhatsApp dan WhatsApp Business",
+      "Hanya membaca folder status yang kamu pilih (Android 11 ke atas)",
+    ],
+    catatan: "Bukan aplikasi resmi WhatsApp. Minta izin pemiliknya sebelum membagikan ulang status orang lain.",
     kategori: "Alat",
     versi: "1.0.0",
     tanggal: "2026-12-29",
+    android: "7.0",
+    warna: "#0f7a4a",
     ikon: "ikon-status-saver.png",
+    layar: "layar-status-saver.jpg",
     file: [{ platform: "Android", ukuran: "49 MB", url: "https://github.com/majid722/majid722.github.io/releases/download/aplikasi-desember-2026/status-saver-1.0.0.apk" }],
   },
   {
+    id: "followlens",
     nama: "FollowLens",
-    deskripsi: "Cek siapa yang tidak follow balik di Instagram. Perlu login Instagram dan menampilkan iklan. Bukan aplikasi resmi Instagram, dan pemakaiannya berisiko membuat akun dibatasi.",
+    singkat: "Cek siapa yang tidak follow balik di Instagram.",
+    deskripsi: "Bandingkan daftar pengikut dan yang kamu ikuti. Hasilnya tersimpan di HP kamu. Perlu login Instagram dan menampilkan iklan.",
+    fitur: [
+      "Lihat siapa yang tidak follow balik",
+      "Ketahui siapa yang berhenti mengikutimu sejak sinkron terakhir",
+      "Tidak ada unfollow otomatis",
+    ],
+    awas: "Akun Instagram kamu berisiko dibatasi.",
+    catatan: "Bukan aplikasi resmi Instagram. Cara aplikasi ini mengambil daftar tidak didukung Instagram, jadi akunmu berisiko dibatasi.",
     kategori: "Alat",
     versi: "1.0.0",
     tanggal: "2026-12-29",
+    android: "7.0",
+    warna: "#26262b",
     ikon: "ikon-followlens.png",
-    privasi: "privasi-followlens.html", // opsional, link kebijakan privasi
+    layar: "layar-followlens.jpg",
+    privasi: "privasi-followlens.html",
     file: [{ platform: "Android", ukuran: "54 MB", url: "https://github.com/majid722/majid722.github.io/releases/download/aplikasi-desember-2026/followlens-1.0.0.apk" }],
   },
 ];
