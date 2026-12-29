@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Aplikasi</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f6f4;--card:#fff;--ink:#15251f;--muted:#56675f;--line:#d3ddd8;--aksen:#0b6b4f;--di-aksen:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#101815;--card:#18231f;--ink:#e8f0ec;--muted:#a0b2aa;--line:#2d3c36;--aksen:#6fd3ae;--di-aksen:#0b1f18}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.wadah{max-width:860px;margin:auto;padding:48px 20px}
+h1{font-size:clamp(2rem,7vw,3rem);line-height:1.1;letter-spacing:-.03em;margin:0 0 10px}
+p{margin:0}.muted{color:var(--muted)}
+.alat{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 14px}
+input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 13px;min-height:46px}
+input{flex:1 1 240px;min-width:0}select{flex:0 1 210px}
+:focus-visible{outline:3px solid var(--aksen);outline-offset:2px}
+ul{list-style:none;margin:12px 0 0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:12px}
+li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;padding:20px;align-items:center}
+li+li{border-top:1px solid var(--line)}
+.ikon{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;background:var(--aksen);color:var(--di-aksen);font-size:1.5rem;font-weight:700;object-fit:cover}
+h2{font-size:1.1rem;margin:0;overflow-wrap:anywhere}
+.info{font-size:.875rem;margin-top:4px}
+.unduh{display:flex;flex-direction:column;gap:8px;min-width:170px}
+.tombol{display:block;padding:10px 14px;border-radius:8px;text-align:center;font-weight:600;font-size:.94rem;background:var(--aksen);color:var(--di-aksen);text-decoration:none}
+.tombol:hover{text-decoration:underline}
+.tombol.belum{background:none;color:var(--muted);border:1px dashed var(--line);font-weight:400;text-decoration:none}
+#kosong{padding:40px 0;text-align:center}
+@media(max-width:600px){.wadah{padding-top:32px}li{grid-template-columns:56px minmax(0,1fr)}.unduh{grid-column:1/-1}select{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<main class="wadah">
+  <h1 id="nama"></h1>
+  <p id="deskripsi" class="muted"></p>
+  <div class="alat">
+    <input id="cari" type="search" placeholder="Cari aplikasi" aria-label="Cari aplikasi">
+    <select id="kategori" aria-label="Kategori"><option value="">Semua kategori</option></select>
+  </div>
+  <p id="jumlah" class="muted" role="status"></p>
+  <ul id="daftar"></ul>
+  <p id="kosong" class="muted" hidden>Tidak ada aplikasi yang cocok. Coba kata lain atau pilih semua kategori.</p>
+</main>
+<script src="apps.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+function el(tag, kelas, teks) {
+  const e = document.createElement(tag);
+  if (kelas) e.className = kelas;
+  if (teks) e.textContent = teks;
+  return e;
+}
+function baris(app) {
+  const li = el("li");
+  let ikon;
+  if (app.ikon) { ikon = el("img", "ikon"); ikon.src = app.ikon; ikon.alt = ""; }
+  else { ikon = el("div", "ikon", app.nama.replace(/^Contoh /, "")[0]); ikon.setAttribute("aria-hidden", "true"); }
+  const isi = el("div");
+  const tgl = new Date(app.tanggal + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+  isi.append(el("h2", "", app.nama), el("p", "", app.deskripsi),
+    el("p", "info muted", `${app.kategori} · Versi ${app.versi} · ${tgl}`));
+  const unduh = el("div", "unduh");
+  for (const f of app.file) {
+    if (f.url) {
+      const a = el("a", "tombol", `Download ${f.platform}${f.ukuran ? ` (${f.ukuran})` : ""}`);
+      a.href = f.url;
+      a.setAttribute("aria-label", `Download ${app.nama} untuk ${f.platform}`);
+      unduh.append(a);
+    } else unduh.append(el("span", "tombol belum", `${f.platform}: Segera hadir`));
+  }
+  li.append(ikon, isi, unduh);
+  return li;
+}
+function tampilkan() {
+  const q = $("cari").value.trim().toLowerCase(), k = $("kategori").value;
+  const hasil = APLIKASI.filter(a => (!k || a.kategori === k) &&
+    [a.nama, a.deskripsi, a.kategori, ...a.file.map(f => f.platform)].join(" ").toLowerCase().includes(q));
+  $("daftar").replaceChildren(...hasil.map(baris));
+  $("daftar").hidden = !hasil.length;
+  $("kosong").hidden = !!hasil.length;
+  $("jumlah").textContent = `${hasil.length} aplikasi`;
+}
+document.title = $("nama").textContent = SITUS.nama;
+$("deskripsi").textContent = SITUS.deskripsi;
+for (const k of [...new Set(APLIKASI.map(a => a.kategori))].sort()) $("kategori").append(new Option(k, k));
+$("cari").addEventListener("input", tampilkan);
+$("kategori").addEventListener("change", tampilkan);
+tampilkan();
+</script>
+</body>
+</html>
