@@ -21,7 +21,7 @@ li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;padding:2
 li+li{border-top:1px solid var(--line)}
 .ikon{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;background:var(--aksen);color:var(--di-aksen);font-size:1.5rem;font-weight:700;object-fit:cover}
 h2{font-size:1.1rem;margin:0;overflow-wrap:anywhere}
-.info{font-size:.875rem;margin-top:4px}
+.info{font-size:.875rem;margin-top:4px}.info a{color:var(--aksen)}
 .unduh{display:flex;flex-direction:column;gap:8px;min-width:170px}
 .tombol{display:block;padding:10px 14px;border-radius:8px;text-align:center;font-weight:600;font-size:.94rem;background:var(--aksen);color:var(--di-aksen);text-decoration:none}
 .tombol:hover{text-decoration:underline}
@@ -60,6 +60,13 @@ function baris(app) {
   const tgl = new Date(app.tanggal + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
   isi.append(el("h2", "", app.nama), el("p", "", app.deskripsi),
     el("p", "info muted", `${app.kategori} · Versi ${app.versi} · ${tgl}`));
+  if (app.privasi) {
+    const p = el("p", "info"), a = el("a", "", "Kebijakan privasi");
+    a.href = app.privasi;
+    a.setAttribute("aria-label", `Kebijakan privasi ${app.nama}`);
+    p.append(a);
+    isi.append(p);
+  }
   const unduh = el("div", "unduh");
   for (const f of app.file) {
     if (f.url) {

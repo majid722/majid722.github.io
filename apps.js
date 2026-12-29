@@ -38,6 +38,7 @@ const APLIKASI = [
     versi: "1.0.0",
     tanggal: "2026-12-29",
     ikon: "ikon-followlens.png",
+    privasi: "privasi-followlens.html", // opsional, link kebijakan privasi
     file: [{ platform: "Android", ukuran: "54 MB", url: "https://github.com/majid722/majid722.github.io/releases/download/aplikasi-desember-2026/followlens-1.0.0.apk" }],
   },
 ];
