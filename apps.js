@@ -1,7 +1,10 @@
 // ====== UBAH ISI WEBSITE DI SINI ======
 const SITUS = {
   nama: "Rak Aplikasi",
-  deskripsi: "Game dan aplikasi Android buatan sendiri. Pilih, unduh, langsung pakai.",
+  // Tulisan besar di bagian atas.
+  judul: "Game dan alat gratis untuk HP Android",
+  // Kalimat di bawah "Semua aplikasi".
+  deskripsi: "Buka detailnya untuk melihat fitur, ukuran file, dan catatan penting.",
   // Deskripsi website. Satu baris dalam tanda kutip = satu paragraf.
   tentang: [
     "Rak Aplikasi adalah tempat mengunduh game dan aplikasi Android buatan pengembang mandiri dari Indonesia. Semuanya gratis dan bisa diunduh tanpa membuat akun.",
@@ -12,7 +15,7 @@ const SITUS = {
 };
 
 // Satu blok { ... } = satu aplikasi. Salin blok untuk menambah aplikasi baru.
-// Aplikasi paling atas tampil besar di bagian pembuka.
+// Enam aplikasi pertama tampil di gambar rak bagian atas.
 // "id" dipakai untuk link langsung, misalnya majid722.github.io/#status-saver
 // "url" diisi link file dari GitHub Releases. Kalau kosong, tombol tertulis "Segera hadir".
 // "layar" (screenshot), "fitur", "awas" (peringatan singkat), "catatan", dan "privasi" boleh dihapus kalau tidak ada.
