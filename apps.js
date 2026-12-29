@@ -22,4 +22,22 @@ const APLIKASI = [
       },
     ],
   },
+  {
+    nama: "Status Saver",
+    deskripsi: "Lihat, simpan, dan bagikan foto atau video status WhatsApp yang sudah kamu buka. Semua proses berjalan di HP. Bukan aplikasi resmi WhatsApp.",
+    kategori: "Alat",
+    versi: "1.0.0",
+    tanggal: "2026-12-29",
+    ikon: "ikon-status-saver.png",
+    file: [{ platform: "Android", ukuran: "49 MB", url: "https://github.com/majid722/majid722.github.io/releases/download/aplikasi-desember-2026/status-saver-1.0.0.apk" }],
+  },
+  {
+    nama: "FollowLens",
+    deskripsi: "Cek siapa yang tidak follow balik di Instagram. Perlu login Instagram dan menampilkan iklan. Bukan aplikasi resmi Instagram, dan pemakaiannya berisiko membuat akun dibatasi.",
+    kategori: "Alat",
+    versi: "1.0.0",
+    tanggal: "2026-12-29",
+    ikon: "ikon-followlens.png",
+    file: [{ platform: "Android", ukuran: "54 MB", url: "https://github.com/majid722/majid722.github.io/releases/download/aplikasi-desember-2026/followlens-1.0.0.apk" }],
+  },
 ];
