@@ -103,6 +103,6 @@ const APLIKASI = [
     ikon: "ikon-toko-kelontong.png",
     layar: "layar-toko-kelontong.jpg",
     privasi: "privasi-toko-kelontong.html",
-    file: [{ platform: "Android", url: "" }],
+    file: [{ platform: "Android", ukuran: "69 MB", url: "https://github.com/majid722/majid722.github.io/releases/download/toko-kelontong-2.0.1/toko-kelontong-2.0.1.apk" }],
   },
 ];
