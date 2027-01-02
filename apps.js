@@ -18,6 +18,7 @@ const SITUS = {
 // Enam aplikasi pertama tampil di gambar rak bagian atas.
 // "id" dipakai untuk link langsung, misalnya majid722.github.io/#status-saver
 // "url" diisi link file dari GitHub Releases. Kalau kosong, tombol tertulis "Segera hadir".
+// Kalau aplikasinya ada di Play Store, tambahkan toko: "Play Store" dan isi "url" dengan link Play Store.
 // "layar" (screenshot), "fitur", "awas" (peringatan singkat), "catatan", dan "privasi" boleh dihapus kalau tidak ada.
 const APLIKASI = [
   {
@@ -52,13 +53,12 @@ const APLIKASI = [
     ],
     catatan: "Bukan aplikasi resmi WhatsApp. Minta izin pemiliknya sebelum membagikan ulang status orang lain.",
     kategori: "Alat",
-    versi: "1.0.0",
-    tanggal: "2026-12-29",
+    tanggal: "2027-01-02",
     android: "7.0",
     warna: "#0f7a4a",
     ikon: "ikon-status-saver.png",
     layar: "layar-status-saver.jpg",
-    file: [{ platform: "Android", ukuran: "49 MB", url: "https://github.com/majid722/majid722.github.io/releases/download/aplikasi-desember-2026/status-saver-1.0.0.apk" }],
+    file: [{ platform: "Android", toko: "Play Store", url: "https://play.google.com/store/apps/details?id=com.nurkholismajid.statussaver" }],
   },
   {
     id: "followlens",

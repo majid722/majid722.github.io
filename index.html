@@ -142,6 +142,7 @@ dt{font-size:.9rem;color:var(--muted)}dd{margin:0;font-weight:800}
         <li><h3>Buka filenya</h3><p>Setelah selesai, buka file APK dari notifikasi atau folder Download.</p></li>
         <li><h3>Izinkan dan pasang</h3><p>Kalau diminta, izinkan browser memasang aplikasi, lalu tekan Instal.</p></li>
       </ol>
+      <p class="tip">Kalau tombolnya bertuliskan Play Store, aplikasinya langsung dipasang dari sana tanpa langkah di atas.</p>
       <p class="tip">Android memang memberi peringatan untuk aplikasi dari luar Play Store. Setelah selesai memasang, izin tadi bisa kamu matikan lagi di Setelan.</p>
     </div>
   </section>
@@ -158,8 +159,10 @@ const hp = a => el("div", "hp", gambar(a.layar, `Tampilan ${a.nama}`));
 const tgl = t => new Date(t + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
 const unduh = (a, pendek) => a.file.map(f => {
   if (!f.url) return el("span", "tombol belum", `${f.platform}: Segera hadir`);
-  const t = el("a", "tombol", pendek && a.file.length === 1 ? "Download" : `Download untuk ${f.platform}`);
-  t.href = f.url; t.setAttribute("aria-label", `Download ${a.nama} untuk ${f.platform}`); return t;
+  const t = el("a", "tombol", f.toko ? (pendek ? f.toko : `Download di ${f.toko}`) : pendek && a.file.length === 1 ? "Download" : `Download untuk ${f.platform}`);
+  t.href = f.url; t.setAttribute("aria-label", f.toko ? `Download ${a.nama} di ${f.toko}` : `Download ${a.nama} untuk ${f.platform}`);
+  if (f.toko) { t.target = "_blank"; t.rel = "noopener"; }
+  return t;
 });
 const ukuran = a => a.file[0] && a.file[0].ukuran;
 const tombolRinci = a => { const b = el("button", "tombol garis", "Lihat detail"); b.type = "button"; b.setAttribute("aria-label", `Lihat detail ${a.nama}`); b.onclick = () => location.hash = a.id; return b; };
